@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Input Selector Web App</title>
+    <script src="main.js" ></script>
+	<style>
+		body {
+			background: linear-gradient(135deg, #e0eafc, #cfdef3);
+			font-family: 'Segoe UI', Arial, sans-serif;
+			min-height: 100vh;
+			margin: 0;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+		.container {
+			background: #fff;
+			padding: 2rem 2.5rem;
+			border-radius: 16px;
+			box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+			width: 350px;
+		}
+		h2 {
+			text-align: center;
+			color: #3a3a3a;
+			margin-bottom: 1.5rem;
+		}
+		.selector {
+			display: flex;
+			justify-content: center;
+			gap: 1rem;
+			margin-bottom: 1.5rem;
+		}
+		.selector label {
+			cursor: pointer;
+			padding: 0.5rem 1rem;
+			border-radius: 8px;
+			background: #f0f4f8;
+			transition: background 0.2s;
+		}
+		.selector input[type="radio"]:checked + label {
+			background: #a7c7e7;
+			color: #fff;
+		}
+		.input-group {
+			margin-bottom: 1.5rem;
+		}
+		input[type="text"], input[type="file"] {
+			width: 100%;
+			padding: 0.7rem;
+			border: 1px solid #d1d5db;
+			border-radius: 8px;
+			font-size: 1rem;
+			margin-top: 0.5rem;
+		}
+		button {
+			width: 100%;
+			padding: 0.8rem;
+			background: #4f8cff;
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			font-size: 1rem;
+			cursor: pointer;
+			transition: background 0.2s;
+		}
+		button:hover {
+			background: #357ae8;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<h2>Choose Input Type</h2>
+		<form>
+			<div class="selector">
+				<input type="radio" id="link" name="inputType" checked>
+				<label for="link">Link</label>
+				<input type="radio" id="file" name="inputType">
+				<label for="file">File</label>
+			</div>
+			<div class="input-group" id="linkInput">
+				<label for="linkText">Enter Link:</label>
+				<input type="text" id="linkText" name="linkText" placeholder="https://example.com">
+			</div>
+			<div class="input-group" id="fileInput" style="display:none;">
+				<label for="fileUpload">Upload File:</label>
+				<input type="file" id="fileUpload" name="fileUpload">
+			</div>
+			<button type="submit">Submit</button>
+		</form>
+	</div>
+</body>
+</html>
